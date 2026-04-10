@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pago Confirmado</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '32002650219334086');
+fbq('track', 'PageView');
+</script>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=32002650219334086&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1d2b64, #f8cdda);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 50px 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease-in-out;
+}
+
+h1 {
+    color: #28a745;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #444;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    font-size: 18px;
+    font-weight: bold;
+    color: #d63384;
+    margin-bottom: 25px;
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background: #1ebe5d;
+    transform: scale(1.05);
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>✅ Pago Confirmado!</h1>
+
+    <p>
+        Gracias por tu compra.<br>
+        Serás redirigido automáticamente a WhatsApp.
+    </p>
+
+    <div class="countdown">
+        Redirigiendo en <span id="timer">5</span> segundos...
+    </div>
+
+<a class="whatsapp-btn" 
+   id="whatsappLink"
+   href="https://wa.me/244937725774?text=Hola,%20ya%20realicé%20el%20pago%20y%20quiero%20recibir%20el%20producto."
+   target="_blank">
+   Hablar por WhatsApp
+</a>
+
+    <div class="footer">
+        Si no eres redirigido automáticamente, haz clic en el botón.
+    </div>
+</div>
+
+<script>
+let timeLeft = 5;
+const timerElement = document.getElementById("timer");
+const whatsappLink = document.getElementById("whatsappLink").href;
+
+const countdown = setInterval(function() {
+    timeLeft--;
+    timerElement.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        window.location.href = whatsappLink;
+    }
+}, 1000);
+</script>
+
+<!-- PURCHASE EVENT -->
+<script>
+fbq('track', 'Purchase', {
+    value: 29.90,
+    currency: 'EUR',
+    transaction_id: 'ORDER_' + Date.now()
+});
+</script>
+
+</body>
+</html>
